@@ -51,7 +51,7 @@ public class MatchPlanner {
 
         matches.set(number - 1, replacement);
     }
-    private void validateNumber(int number, int size) {
+     private void validateNumber(int number, int size) {
         if (number < 1 || number > size) {
             throw new IllegalArgumentException("Entry number does not exist.");
         }
