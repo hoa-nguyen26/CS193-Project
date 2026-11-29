@@ -16,7 +16,7 @@ Help football fans balance watching matches with classes and schoolwork by ident
 - Add reminders before selected matches.
 
 ## Tech Stack
-- Java 11 or later
+- Java 25 or later
 - java.util: ArrayLists for schedule management
 - java.time: Date and time handling
 - java.io and java.nio.file: UTF-8 plain-text file storage
