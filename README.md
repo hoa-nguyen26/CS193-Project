@@ -44,7 +44,6 @@ The program loads the saved schedule at startup and displays a repeating termina
 - **File storage:** `java.io` and `java.nio.file`
 - **Data format:** UTF-8 plain text with tab-separated records
 - **Version control:** Git and GitHub
-- **Planned testing:** JUnit
 
 The application uses the Java standard library and does not require external libraries to compile or run. JUnit is planned for tests and is not required to run the application.
 
@@ -210,7 +209,6 @@ To check persistence, add an entry, choose option `12`, restart the program, and
 - [x] Implement plain-text saving and loading.
 - [x] Implement the terminal menu and connect the application components.
 - [ ] Complete manual end-to-end testing.
-- [ ] Add and run unit tests.
 - [x] Update the system diagram to match the final implementation.
 - [ ] Implement an additional Schedule-quadrant feature on a separate branch and merge it into main.
 - [ ] Verify setup instructions using a fresh clone.
