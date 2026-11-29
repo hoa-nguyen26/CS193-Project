@@ -115,8 +115,21 @@ public class MatchPlanner {
             }
 
             if (overlaps(kickoff, endTime, other.getKickoff(), other.getEndTime())) {
+                String recommendation;
+
+                if (match.getPriority() > other.getPriority()) {
+                    recommendation = "Watch " + match.getTeamOne()
+                            + " vs " + match.getTeamTwo() + ".";
+                } else if (other.getPriority() > match.getPriority()) {
+                    recommendation = "Watch " + other.getTeamOne()
+                            + " vs " + other.getTeamTwo() + ".";
+                } else {
+                    recommendation = "Both matches have the same priority.";
+                }
+
                 conflicts.add("Match " + (i + 1) + ": "
-                        + other.getTeamOne() + " vs " + other.getTeamTwo());
+                        + other.getTeamOne() + " vs " + other.getTeamTwo()
+                        + " | Recommendation: " + recommendation);
             }
         }
 

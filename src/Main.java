@@ -102,7 +102,13 @@ public class Main {
         String teamTwo = readText(scanner, "Second team: ");
         LocalDateTime kickoff = readDateTime(scanner, "Kickoff");
         int duration = readInteger(scanner, "Duration in minutes: ");
-        Match match = new Match(teamOne, teamTwo, kickoff, duration);
+        int priority = readInteger(scanner, "Priority (1 = Low, 2 = High): ");
+        while (priority != 1 && priority != 2) {
+            IO.println("Please enter 1 or 2.");
+            priority = readInteger(scanner, "Priority (1 = Low, 2 = High): ");
+        }
+
+        Match match = new Match(teamOne, teamTwo, kickoff, duration, priority);
 
         if (editing) {
             planner.updateMatch(number, match);
