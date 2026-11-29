@@ -208,7 +208,7 @@ To check persistence, add an entry, choose option `12`, restart the program, and
 - [x] Implement conflict detection.
 - [x] Implement plain-text saving and loading.
 - [x] Implement the terminal menu and connect the application components.
-- [ ] Complete manual end-to-end testing.
+- [x] Complete manual end-to-end testing.
 - [x] Update the system diagram to match the final implementation.
 - [ ] Implement an additional Schedule-quadrant feature on a separate branch and merge it into main.
 - [ ] Verify setup instructions using a fresh clone.
