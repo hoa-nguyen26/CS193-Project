@@ -6,8 +6,15 @@ public class Match {
     private final String teamTwo;
     private final LocalDateTime kickoff;
     private final int durationMinutes;
+    private final int priority;
 
-    public Match(String teamOne, String teamTwo, LocalDateTime kickoff, int durationMinutes) {
+    public Match(String teamOne, String teamTwo, LocalDateTime kickoff,
+            int durationMinutes) {
+        this(teamOne, teamTwo, kickoff, durationMinutes, 1);
+    }
+
+    public Match(String teamOne, String teamTwo, LocalDateTime kickoff,
+            int durationMinutes, int priority) {
         if (teamOne == null || teamOne.isBlank()) {
             throw new IllegalArgumentException("First team name is required.");
         }
@@ -20,17 +27,22 @@ public class Match {
         if (durationMinutes <= 0) {
             throw new IllegalArgumentException("Match duration must be greater than zero.");
         }
+        if (priority != 1 && priority != 2) {
+            throw new IllegalArgumentException("Priority must be 1 (low) or 2 (high).");
+        }
 
         try {
             kickoff.plusMinutes(durationMinutes);
         } catch (DateTimeException exception) {
-            throw new IllegalArgumentException("Match end time is outside the supported date range.", exception);
+            throw new IllegalArgumentException(
+                    "Match end time is outside the supported date range.", exception);
         }
 
         this.teamOne = teamOne.strip();
         this.teamTwo = teamTwo.strip();
         this.kickoff = kickoff;
         this.durationMinutes = durationMinutes;
+        this.priority = priority;
     }
 
     public String getTeamOne() {
@@ -47,6 +59,10 @@ public class Match {
 
     public int getDurationMinutes() {
         return durationMinutes;
+    }
+
+    public int getPriority() {
+        return priority;
     }
 
     public LocalDateTime getEndTime() {

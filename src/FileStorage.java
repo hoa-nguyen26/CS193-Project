@@ -30,7 +30,8 @@ public class FileStorage {
         ArrayList<Match> matches = planner.getMatches();
         ArrayList<BusyPeriod> busyPeriods = planner.getBusyPeriods();
 
-        // Validate the same entries that will be written before creating the temporary file.
+        // Validate the same entries that will be written before creating the temporary
+        // file.
         for (Match match : matches) {
             validateText(match.getTeamOne(), "First team name");
             validateText(match.getTeamTwo(), "Second team name");
@@ -40,8 +41,7 @@ public class FileStorage {
         }
 
         Path temporaryFile = Files.createTempFile(directory, "football-schedule-", ".tmp");
-        try (BufferedWriter writer =
-                Files.newBufferedWriter(temporaryFile, StandardCharsets.UTF_8)) {
+        try (BufferedWriter writer = Files.newBufferedWriter(temporaryFile, StandardCharsets.UTF_8)) {
             writer.write(HEADER);
             writer.newLine();
 
@@ -49,7 +49,8 @@ public class FileStorage {
                 writer.write("M\t" + match.getTeamOne()
                         + "\t" + match.getTeamTwo()
                         + "\t" + match.getKickoff().toString()
-                        + "\t" + match.getDurationMinutes());
+                        + "\t" + match.getDurationMinutes()
+                        + "\t" + match.getPriority());
                 writer.newLine();
             }
 
@@ -114,13 +115,25 @@ public class FileStorage {
 
         try {
             if (fields[0].equals("M")) {
-                if (fields.length != 5) {
-                    throw new IOException(errorPrefix + "Match records require 5 fields.");
+                if (fields.length != 5 && fields.length != 6) {
+                    throw new IOException(errorPrefix + "Match records require 5 or 6 fields.");
                 }
 
                 LocalDateTime kickoff = LocalDateTime.parse(fields[3]);
                 int durationMinutes = Integer.parseInt(fields[4]);
-                planner.addMatch(new Match(fields[1], fields[2], kickoff, durationMinutes));
+
+                // Older schedules have no priority field, so use low priority.
+                int priority = 1;
+                if (fields.length == 6) {
+                    try {
+                        priority = Integer.parseInt(fields[5]);
+                    } catch (NumberFormatException exception) {
+                        throw new IOException(
+                                errorPrefix + "Match priority must be an integer.", exception);
+                    }
+                }
+
+                planner.addMatch(new Match(fields[1], fields[2], kickoff, durationMinutes, priority));
             } else if (fields[0].equals("B")) {
                 if (fields.length != 4) {
                     throw new IOException(errorPrefix + "Busy period records require 4 fields.");

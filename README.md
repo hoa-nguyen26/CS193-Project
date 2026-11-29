@@ -18,14 +18,12 @@ Football matches can overlap with classes, schoolwork, personal activities, or o
 
 The program loads the saved schedule at startup and displays a repeating terminal menu. Users enter matches and busy periods, then view, edit, or delete entries and check for conflicts.
 
-![Football Match Planner System Diagram](System%20Diagram.png)
-
 - `Main.java` handles terminal input, menu choices, validation messages, and displayed results.
 - `Match.java` represents a match with two teams, a kickoff time, and an estimated duration.
 - `BusyPeriod.java` represents a personal activity with a description, start time, and end time.
 - `MatchPlanner.java` manages entries in separate ArrayLists, sorts matches, finds upcoming matches, and detects conflicts.
 - `FileStorage.java` reads and writes schedule data.
-
+![Football Match Planner System Diagram](System%20Diagram.png)
 
 ### Scheduling Rules
 
@@ -120,10 +118,12 @@ For example:
 ```text
 2026-12-01 14:30
 ```
+When adding or editing a match, enter 1 for Low priority or 2 for High priority. To see a recommendation, choose option 10 and select a match that overlaps another match. The planner recommends the match with higher priority or reports a tie if both have the same priority.
 
 Match duration must be a positive integer. A busy period must end after it starts. Team names and activity descriptions cannot be blank or contain tabs or line breaks.
 
 ### Example: Add and List a Match
+
 
 In an empty schedule, choose option `1` and enter:
 
@@ -132,6 +132,7 @@ First team: Arsenal
 Second team: Chelsea
 Kickoff (yyyy-MM-dd HH:mm): 2026-12-01 14:30
 Duration in minutes: 120
+Priority (1 = Low, 2 = High): 1
 ```
 
 Expected result:
@@ -210,7 +211,7 @@ To check persistence, add an entry, choose option `12`, restart the program, and
 - [x] Implement the terminal menu and connect the application components.
 - [x] Complete manual end-to-end testing.
 - [x] Update the system diagram to match the final implementation.
-- [ ] Implement an additional Schedule-quadrant feature on a separate branch and merge it into main.
+- [x] Implement an additional Schedule-quadrant feature on a separate branch and merge it into main.
 - [ ] Verify setup instructions using a fresh clone.
 - [ ] Record the video walkthrough and add its link.
 
