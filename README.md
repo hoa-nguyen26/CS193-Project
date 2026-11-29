@@ -18,6 +18,8 @@ Football matches can overlap with classes, schoolwork, personal activities, or o
 
 The program loads the saved schedule at startup and displays a repeating terminal menu. Users enter matches and busy periods, then view, edit, or delete entries and check for conflicts.
 
+![Football Match Planner System Diagram](System%20Diagram.png)
+
 - `Main.java` handles terminal input, menu choices, validation messages, and displayed results.
 - `Match.java` represents a match with two teams, a kickoff time, and an estimated duration.
 - `BusyPeriod.java` represents a personal activity with a description, start time, and end time.
@@ -209,7 +211,7 @@ To check persistence, add an entry, choose option `12`, restart the program, and
 - [x] Implement the terminal menu and connect the application components.
 - [ ] Complete manual end-to-end testing.
 - [ ] Add and run unit tests.
-- [ ] Update the system diagram to match the final implementation.
+- [x] Update the system diagram to match the final implementation.
 - [ ] Implement an additional Schedule-quadrant feature on a separate branch and merge it into main.
 - [ ] Verify setup instructions using a fresh clone.
 - [ ] Record the video walkthrough and add its link.
