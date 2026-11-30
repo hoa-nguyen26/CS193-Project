@@ -213,7 +213,7 @@ To check persistence, add an entry, choose option `12`, restart the program, and
 - [x] Update the system diagram to match the final implementation.
 - [x] Implement an additional Schedule-quadrant feature on a separate branch and merge it into main.
 - [x] Verify setup instructions using a fresh clone.
-- [ ] Record the video walkthrough and add its link.
+- [x] Record the video walkthrough and add its link.
 
 ## Future Plans
 
